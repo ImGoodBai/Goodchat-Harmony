@@ -41,9 +41,10 @@ export class SearchService {
    * @returns 返回Promise，包含搜索结果
    */
   async search(query: string): Promise<string> {
+    let httpRequest: http.HttpRequest | undefined = undefined;
     try {
       // 创建HTTP请求对象
-      let httpRequest = http.createHttp();
+      httpRequest = http.createHttp();
       
       // 创建消息对象
       const message: Message = {
@@ -105,6 +106,8 @@ export class SearchService {
       // 捕获并返回异常信息
       console.error(`搜索API调用失败: ${error}`);
       return `调用失败: ${error}`;
+    } finally {
+      httpRequest?.destroy();
     }
   }
 }

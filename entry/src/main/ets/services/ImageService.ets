@@ -42,9 +42,10 @@ export class ImageService {
    * @returns 返回Promise，包含生成图像的URL
    */
   async generateImage(prompt: string): Promise<string> {
+    let httpRequest: http.HttpRequest | undefined = undefined;
     try {
       // 创建HTTP请求对象
-      let httpRequest = http.createHttp();
+      httpRequest = http.createHttp();
       
       // 构建请求数据
       const requestData: ImageGenerationRequest = {
@@ -101,6 +102,8 @@ export class ImageService {
       // 捕获并返回异常信息
       console.error(`图像生成API调用失败: ${error}`);
       return `调用失败: ${error}`;
+    } finally {
+      httpRequest?.destroy();
     }
   }
 }
