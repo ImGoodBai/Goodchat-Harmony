@@ -51,9 +51,10 @@ export class LlmService {
    * @returns 返回Promise，包含LLM的回复
    */
   async queryLlm(prompt: string): Promise<string> {
+    let httpRequest: http.HttpRequest | undefined = undefined;
     try {
       // 创建HTTP请求对象
-      let httpRequest = http.createHttp();
+      httpRequest = http.createHttp();
       
       // 构建请求数据
       const message: Message = {
@@ -102,6 +103,8 @@ export class LlmService {
       // 捕获并返回异常信息
       console.error(`LLM API调用失败: ${error}`);
       return `调用失败: ${error}`;
+    } finally {
+      httpRequest?.destroy();
     }
   }
 }
